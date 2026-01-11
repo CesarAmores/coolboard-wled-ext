@@ -6,5 +6,9 @@
   "platforms": "espressif32",
   "build": {
     "libArchive": false
+  },
+  "dependencies": {
+    "paulstoffregen/OneWire": "^2.3.8",
+    "milesburton/DallasTemperature": "^3.11.0"
   }
 }
