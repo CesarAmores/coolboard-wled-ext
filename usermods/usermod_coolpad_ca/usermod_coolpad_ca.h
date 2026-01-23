@@ -15,17 +15,18 @@ private:
 
 #ifdef ARDUINO_ARCH_ESP32
   // ---------------- CONFIGURAZIONE PIN ----------------
-  static constexpr uint8_t pinFanA     = 18;
-  static constexpr uint8_t pinFanB     = 5;
-  static constexpr uint8_t pinStandby  = 19;
-  static constexpr uint8_t pinOneWire  = 4;
+
+
+static constexpr uint8_t pinFanA    = 25;  // PWM Fan A
+static constexpr uint8_t pinFanB    = 26;  // PWM Fan B
+static constexpr uint8_t pinStandby = 33;  // STBY driver
+static constexpr uint8_t pinOneWire = 4;   // DS18B20
 
   // ---------------- CONFIGURAZIONE PWM ----------------
-  static constexpr uint8_t pwmChA  = 12;
-  static constexpr uint8_t pwmChB  = 13;
-  static constexpr uint32_t pwmFreq = 25000;
-  static constexpr uint8_t pwmRes   = 8;
-
+static constexpr uint8_t pwmChA  = 0;
+static constexpr uint8_t pwmChB  = 1;
+static constexpr uint32_t pwmFreq = 25000;
+static constexpr uint8_t pwmRes   = 8;
   // ---------------- ISTANZE SENSORI ----------------
   OneWire oneWire{pinOneWire};
   DallasTemperature sensors{&oneWire};
