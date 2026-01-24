@@ -49,7 +49,7 @@ public:
   void setup() override;
   void loop() override;
   void onMqttConnect(bool sessionPresent) override;
-  bool onMqttMessage(char* topic, char* payload, size_t len);
+  bool onMqttMessage(char* topic, char* payload) override;
   void addToJsonInfo(JsonObject& root) override;
   void addToConfig(JsonObject& root) override;
   bool readFromConfig(JsonObject& root) override;

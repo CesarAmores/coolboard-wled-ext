@@ -75,36 +75,30 @@ void UsermodCoolpadCa::publishState() {
   Serial.println(payload);
 }
 
-bool UsermodCoolpadCa::onMqttMessage(char* topic, char* payload, size_t len) {
-  String expected = String(mqttDeviceTopic) + F("/coolpad/set");
-  if (String(topic) != expected) return false;
+bool UsermodCoolpadCa::onMqttMessage(char* topic, char* payload) {
+  Serial.print("[MQTT] RX topic: ");
+  Serial.println(topic);
 
-  char buf[len + 1];
-  memcpy(buf, payload, len);
-  buf[len] = '\0';
+  if (!String(topic).endsWith("/coolpad/set")) return false;
 
-  Serial.print("[MQTT] RX: ");
-  Serial.println(buf);
+  Serial.print("[MQTT] payload: ");
+  Serial.println(payload);
 
   StaticJsonDocument<256> doc;
-  if (deserializeJson(doc, buf)) {
-    Serial.println("[MQTT] JSON ERROR");
+  if (deserializeJson(doc, payload)) {
+    Serial.println("[MQTT] JSON error");
     return false;
   }
 
   bool changed = false;
 
   if (doc.containsKey("speedA")) {
-    uint8_t old = speedA;
     speedA = constrain(doc["speedA"], 0, 255);
-    Serial.printf("[MQTT] speedA %d -> %d\n", old, speedA);
     changed = true;
   }
 
   if (doc.containsKey("speedB")) {
-    uint8_t old = speedB;
     speedB = constrain(doc["speedB"], 0, 255);
-    Serial.printf("[MQTT] speedB %d -> %d\n", old, speedB);
     changed = true;
   }
 
